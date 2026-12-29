@@ -1,0 +1,217 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-reading: "Source Serif 4", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  html {
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  .font-reading {
+    font-family: var(--font-reading);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes beamSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes subtleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes coverFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Compositor-only mechanical neon light-wave outline (transform-only = smooth 60fps) */
+.neon-frame,
+.neon-frame-gold,
+.neon-frame-subtle {
+  position: relative;
+  border-radius: 1rem;
+  padding: 1.5px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.neon-frame {
+  box-shadow:
+    0 0 22px -12px rgba(56, 189, 248, 0.42),
+    0 12px 30px -18px rgba(2, 6, 23, 0.85);
+}
+
+.neon-frame-gold {
+  box-shadow:
+    0 0 24px -14px rgba(251, 191, 36, 0.42),
+    0 12px 28px -18px rgba(2, 6, 23, 0.85);
+}
+
+.neon-frame-subtle {
+  padding: 1px;
+  border-radius: 0.95rem;
+}
+
+.neon-frame::before,
+.neon-frame-gold::before,
+.neon-frame-subtle::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%) rotate(0deg);
+  will-change: transform;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.neon-frame::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(14, 165, 233, 0.22) 0deg,
+    rgba(56, 189, 248, 0.92) 48deg,
+    rgba(245, 158, 11, 0.88) 98deg,
+    rgba(37, 99, 235, 0.28) 148deg,
+    rgba(14, 165, 233, 0.14) 220deg,
+    rgba(34, 211, 238, 0.78) 288deg,
+    rgba(250, 204, 21, 0.42) 326deg,
+    rgba(14, 165, 233, 0.22) 360deg
+  );
+  animation: beamSpin 11s linear infinite;
+}
+
+.neon-frame-gold::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(245, 158, 11, 0.2) 0deg,
+    rgba(251, 191, 36, 0.95) 60deg,
+    rgba(56, 189, 248, 0.72) 130deg,
+    rgba(217, 119, 6, 0.24) 200deg,
+    rgba(14, 165, 233, 0.24) 280deg,
+    rgba(253, 224, 71, 0.82) 330deg,
+    rgba(245, 158, 11, 0.2) 360deg
+  );
+  animation: beamSpin 12s linear infinite;
+}
+
+.neon-frame-subtle::before {
+  background: conic-gradient(
+    from 0deg,
+    rgba(56, 189, 248, 0.18) 0deg,
+    rgba(14, 165, 233, 0.62) 75deg,
+    rgba(251, 191, 36, 0.45) 140deg,
+    rgba(30, 58, 138, 0.28) 220deg,
+    rgba(34, 211, 238, 0.5) 300deg,
+    rgba(56, 189, 248, 0.18) 360deg
+  );
+  animation: beamSpin 16s linear infinite;
+}
+
+.neon-frame > *,
+.neon-frame-gold > *,
+.neon-frame-subtle > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Light reading surface overrides keep the border crisp and calm */
+:root:not(.dark) .neon-frame {
+  box-shadow: 0 8px 28px -16px rgba(15, 23, 42, 0.2);
+}
+
+:root:not(.dark) .neon-frame-gold {
+  box-shadow: 0 8px 28px -16px rgba(180, 83, 9, 0.18);
+}
+
+.animate-float {
+  animation: subtleFloat 6s ease-in-out infinite;
+}
+
+.animate-cover-in {
+  animation: coverFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-cover-in-delay-1 {
+  animation: coverFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.animate-cover-in-delay-2 {
+  animation: coverFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+/* Subtle custom scrollbars for reading columns */
+.scroll-pane::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scroll-pane::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 9999px;
+}
+
+.scroll-pane::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* Subtle dot grid texture for dark navy hero stage */
+.bg-grid-navy {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.14), transparent 42%),
+    radial-gradient(circle at 82% 28%, rgba(245, 158, 11, 0.09), transparent 36%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .neon-frame::before,
+  .neon-frame-gold::before,
+  .neon-frame-subtle::before,
+  .animate-float,
+  .animate-cover-in,
+  .animate-cover-in-delay-1,
+  .animate-cover-in-delay-2 {
+    animation: none !important;
+  }
+}
